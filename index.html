@@ -381,7 +381,7 @@
     <p class="sub">Pulls live from qbreader's question database. Switch on any categories and subcategories, then give each one its most common answers or every tossup.</p>
 
     <div class="field">
-      <label>What to drill <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">(each switched-on row adds its own questions)</span></label>
+      <label>What to drill <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">(each switched-on row adds its own questions; open a category to add its subcategories)</span></label>
       <div id="rows"></div>
     </div>
 
@@ -678,10 +678,8 @@ function rowEl(r){
   const box = el('input', {type:'checkbox', checked:r.on, ariaLabel:r.name});
   box.onchange = () => {
     r.on = box.checked;
-    if(!r.parent){
-      r.kids.forEach(k => Object.assign(k, {on:r.on, mode:r.mode, n:r.n, picked:null, custom:false}));
-      r.open = r.on && r.kids.length > 0;
-    }
+    // switching a category off clears its subcategories; switching it on adds only that row
+    if(!r.parent && !r.on) r.kids.forEach(k => { k.on = false; k.picked = null; k.custom = false; });
     if(!r.on && editing === r) closeList();
     renderRows();
   };
