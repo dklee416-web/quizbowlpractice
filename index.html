@@ -2552,6 +2552,9 @@ document.getElementById('exitBtn').onclick = () => {
   clearAllTimers();
     state.pool = [];
   state.pendingPool = [];
+    startBtn.disabled = false;
+  startBtn.textContent = 'Start drill';
+  statusLine.textContent = '';
   currentDrillSessionId++; // invalidate any in-flight background fetch from this drill
   document.getElementById('loadingMoreBadge').style.display = 'none';
   document.getElementById('playScreen').style.display = 'none';
