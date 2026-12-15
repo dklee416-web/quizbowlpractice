@@ -669,8 +669,22 @@ for(let i=1;i<=10;i++){
   diffMinSel.appendChild(o1);
   diffMaxSel.appendChild(o2);
 }
-diffMinSel.onchange = () => { state.diffMin = parseInt(diffMinSel.value); loadAnswerList(); };
-diffMaxSel.onchange = () => { state.diffMax = parseInt(diffMaxSel.value); loadAnswerList(); };
+diffMinSel.onchange = () => {
+  state.diffMin = parseInt(diffMinSel.value);
+  if(state.diffMin > state.diffMax){
+    state.diffMax = state.diffMin;
+    diffMaxSel.value = state.diffMax;
+  }
+  loadAnswerList();
+};
+diffMaxSel.onchange = () => {
+  state.diffMax = parseInt(diffMaxSel.value);
+  if(state.diffMax < state.diffMin){
+    state.diffMin = state.diffMax;
+    diffMinSel.value = state.diffMin;
+  }
+  loadAnswerList();
+};
 
 // ---------- ANSWER CHECKLIST ----------
 const answerListField = document.getElementById('answerListField');
@@ -2245,34 +2259,19 @@ function nextQuestion(){
   const prevTossup = (state.idx >= 0 && state.idx < state.pool.length) ? state.pool[state.idx] : null;
 
   if(state.pendingPool && state.pendingPool.length > 0){
-    // New tossups arrived from the background fetch since the last question —
-    // fold them into the live pool now, between questions, so a merge never
-    // interrupts one already in progress. The shuffle itself is instant, so
-    // there's nothing to actually wait for.
-    state.pool = state.pool.concat(state.pendingPool);
+    // mix new tossups only into the questions not heard yet
+    const heard = state.pool.slice(0, state.idx + 1);
+    const unheard = shuffleArray(state.pool.slice(state.idx + 1).concat(state.pendingPool));
+    state.pool = heard.concat(unheard);
     state.pendingPool = [];
-    for(let i = state.pool.length - 1; i > 0; i--){
-      const j = Math.floor(Math.random() * (i+1));
-      [state.pool[i], state.pool[j]] = [state.pool[j], state.pool[i]];
-    }
+  }
+  state.idx++;
+  if(state.idx >= state.pool.length){
+    // every question has been heard, so start a fresh shuffle
+    shuffleArray(state.pool);
     state.idx = 0;
     if(prevTossup && state.pool.length > 1 && state.pool[0]._id === prevTossup._id){
       [state.pool[0], state.pool[1]] = [state.pool[1], state.pool[0]];
-    }
-  } else {
-    state.idx++;
-    if(state.idx >= state.pool.length){
-      // Exhausted the pool — reshuffle instead of silently replaying the exact
-      // same order again, since that's what actually caused perceived "repeats."
-      for(let i = state.pool.length - 1; i > 0; i--){
-        const j = Math.floor(Math.random() * (i+1));
-        [state.pool[i], state.pool[j]] = [state.pool[j], state.pool[i]];
-      }
-      state.idx = 0;
-      // avoid the seam itself immediately repeating the last question shown
-      if(prevTossup && state.pool.length > 1 && state.pool[0]._id === prevTossup._id){
-        [state.pool[0], state.pool[1]] = [state.pool[1], state.pool[0]];
-      }
     }
   }
   const tu = state.pool[state.idx];
@@ -2551,6 +2550,8 @@ function updateStats(){
 
 document.getElementById('exitBtn').onclick = () => {
   clearAllTimers();
+    state.pool = [];
+  state.pendingPool = [];
   currentDrillSessionId++; // invalidate any in-flight background fetch from this drill
   document.getElementById('loadingMoreBadge').style.display = 'none';
   document.getElementById('playScreen').style.display = 'none';
