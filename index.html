@@ -353,6 +353,9 @@
     font-size:10.5px; letter-spacing:1.1px; text-transform:uppercase; font-weight:700; margin-bottom:6px;
   }
   .tc-section-label.common{ color:var(--brass); }
+  .tc-section-label.power{ color:var(--brass); }
+  .tc-section-label.normal{ color:var(--muted); }
+  .tc-n{ font-family:'Space Mono',monospace; font-size:11.5px; color:var(--brass); margin-left:6px; white-space:nowrap; }
   .tc-section-label.niche{ color:var(--buzzer-bright); }
   .tc-section ul{ margin:0; padding-left:18px; }
   .tc-section li{ font-size:13.5px; line-height:1.55; color:var(--parchment); margin-bottom:2px; }
@@ -503,7 +506,7 @@
   <!-- TRIGGERS -->
   <section class="triggers" id="triggersScreen" style="display:none;">
     <h1>Trigger notes</h1>
-    <p class="sub">Study sheet of common answers and the clues that should get you to buzz — the earlier "common" facts everyone hears, and the niche facts sharp players use to buzz in power. Curated per subcategory; ask for a batch to be added if your combo is empty below.</p>
+    <p class="sub">Study sheet of common answers and the clues that should get you to buzz — the earlier "common" facts everyone hears, and the niche facts sharp players use to buzz in power. Curated per subcategory. The "High school" band under All of Science is built from real tossups: power clues come before the (*), normal clues after, and ×n is how many tossups used the clue.</p>
 
     <div class="field">
       <label>Category</label>
@@ -1612,6 +1615,13 @@ const TRIGGER_NOTES = {
   }
 };
 
+// Built from real tossups (Science, difficulty 1–4). "power" = clues read before the (*),
+// "normal" = clues that came only after it; the number is how many of that answer's tossups used the clue.
+const HS_SCIENCE = [{"answer":"friction","freq":46,"tossups":13,"power":[["Amontons’ laws: independent of contact area",7],["Stribeck curve / Hersey number",6],["asperities",5],["Tomlinson model (nanoscale)",4],["triboelectric effect",4],["tribology / tribometer",3],["Darcy–Weisbach friction factor, Moody chart",2],["force = μ × normal force",2],["Painlevé paradox",1]],"normal":[["kinetic vs. static types",8],["lubricants reduce it",6],["equals coefficient × normal force",6],["Teflon / PTFE",3],["converts kinetic energy to heat",3],["rolling friction, ball bearings",1]]},{"answer":"entropy","freq":45,"tossups":13,"power":[["Carnot cycle: constant S, T–S rectangle",4],["Clausius: dS ≥ dQ/T",4],["Boltzmann: S = k ln(microstates)",3],["black hole entropy ∝ horizon area (Bekenstein–Hawking)",3],["Sackur–Tetrode equation",3],["residual entropy at absolute zero",3],["Shannon / information entropy",2],["von Neumann entropy, density matrix",2],["Gibbs / Helmholtz free energy",2],["fluctuation theorem",2],["third law: zero for a perfect crystal",2],["Trouton’s rule",1]],"normal":[["second law: never decreases in a closed system",12],["S = k ln W",10],["G = H − TS",5],["heat death of the universe",1],["Maxwell’s demon",1]]},{"answer":"chromatography","freq":43,"tossups":15,"power":[["van Deemter equation / HETP",6],["Protein A/G antibody purification",6],["size-exclusion / Sephadex / polymer dispersity",5],["Kováts retention index",4],["His-tag / nickel / imidazole affinity",4],["high-pressure (HPLC)",4],["eddy diffusion",3],["Purnell equation",2],["flame ionization detector",2],["ion exchange resins",2],["retention factor",1],["Martin & Synge (Nobel)",1],["Mikhail Tsvet, plant pigments",1]],"normal":[["mobile vs. stationary phase",8],["retention factor",8],["thin-layer: silica plate",7],["paper: separates ink pigments",5],["gas chromatography",3],["column chromatography",2]]},{"answer":"water","freq":42,"tossups":11,"power":[["Mpemba effect",2],["Casparian strip",2],["symplastic / apoplastic pathways",2],["clathrates (trap methane)",2],["water potential ψ, plasmolysis",2],["Grotthuss proton hopping",1],["aquifers, water table, cone of depression",1],["Korteweg–de Vries, solitons, rogue waves",1],["bent geometry (VSEPR)",1],["negative-slope solid–liquid line on phase diagram",1],["lowers melting point of rock (flux melting)",1],["xylem: tracheids, vessel elements",1]],"normal":[["transpiration, xylem transport",3],["hydrogen bonds; ice less dense than liquid",2],["input to photosynthesis",2],["neutral pH 7 / autoionization",2],["“universal solvent”",1],["≈1 g/mL",1]]},{"answer":"liver","freq":40,"tossups":13,"power":[["Kupffer cells",5],["portal vein",5],["space of Disse; Ito/stellate cells store vitamin A",5],["Cori cycle",4],["makes angiotensinogen",4],["falciform ligament",3],["urea cycle / ornithine",3],["Cantlie line",2],["Budd–Chiari syndrome",2],["cytochrome P450",2],["Wilson’s disease",2],["Glisson’s capsule",1],["hepcidin (HAMP)",1],["HELLP syndrome",1]],"normal":[["bile stored in gallbladder",9],["cirrhosis (alcohol)",7],["hepatitis",5],["bilirubin / jaundice",4],["glycogen storage, gluconeogenesis",2],["regenerates",1]]},{"answer":"gravity","freq":39,"tossups":9,"power":[["Pound–Rebka experiment (gravitational redshift)",4],["spin-2 boson (graviton)",3],["Kaluza–Klein, loop quantum gravity, spin foam",3],["time dilation / redshift",3],["hierarchy problem",2],["LIGO / gravitational waves / pulsar timing / Hulse–Taylor",2],["Cavendish torsion balance",1],["lunar mascons",1]],"normal":[["curvature of spacetime (general relativity)",5],["weakest of the four forces",4],["LIGO waves (2015)",4],["g ≈ 9.8 m/s²",3],["G ≈ 6.67×10⁻¹¹",1]]},{"answer":"temperature","freq":38,"tossups":8,"power":[["inverse of thermodynamic beta; canonical ensemble",2],["hypothalamus; basal body temp, ovulation, progesterone",2],["malignant hyperthermia (RYR1)",1],["Clausius–Clapeyron, humidity, dew point, wet-bulb, heat index",1],["Bloch–Grüneisen; superconducting critical value",1],["zeroth law defines it (thermal equilibrium)",1],["atmosphere: lapse rate, inversions, stratopause/mesopause",1],["Arrhenius equation (reaction rate)",1],["Stokes–Einstein relation",1],["Uhthoff’s phenomenon (multiple sclerosis)",1]],"normal":[["proportional to average kinetic energy",2],["absolute zero",1],["Charles’s law",1],["PV = nRT",1],["thermometers",1]]},{"answer":"black holes","freq":37,"tossups":14,"power":[["no-hair theorem: mass, charge, angular momentum",4],["Hawking radiation / evaporation",4],["Penrose process, ergosphere",4],["Kerr metric",4],["Schwarzschild radius = 2GM/c²",4],["information paradox: AMPS firewall, ER=EPR, holographic principle",4],["2019 image of M87; Event Horizon Telescope",2],["Cygnus X-1",2],["accretion disks power quasars",1],["Bekenstein–Hawking entropy ∝ horizon area",1],["Reissner–Nordström metric",1],["Lense–Thirring effect; Flamm’s paraboloid",1]],"normal":[["event horizon",10],["supermassive one at the Milky Way’s center (Sagittarius A*)",6],["no-hair theorem",5],["spaghettification",4],["escape velocity exceeds c",2]]},{"answer":"electrons","freq":36,"tossups":12,"power":[["Drude / Drude–Sommerfeld model",4],["Davisson–Germer: diffraction off nickel",3],["J. J. Thomson, cathode ray tubes",3],["Landé g-factor",2],["Cooper pairs",2],["Auger effect",2],["photoelectric effect, work function, threshold frequency",1],["Aufbau principle",1],["crystal field splitting",1],["George Stoney named it",1],["Stern–Gerlach experiment",1],["Wheeler’s one-electron universe",1],["Compton scattering",1]],"normal":[["Bohr model: shells and orbitals",6],["valence electrons in ionic/covalent bonds",2],["lost in oxidation / redox",2],["Millikan oil drop",1],["annihilates with a positron",1]]},{"answer":"mitochondria","freq":36,"tossups":13,"power":[["Complex IV blocked by cyanide",5],["maternally inherited DNA; mitochondrial Eve",4],["endosymbiotic theory",3],["organisms that lack it: Monocercomonoides, H. salminicola",3],["MERRF, Kearns–Sayre, Huntington’s",3],["cardiolipin",2],["TOM and TIM transport complexes",2],["releases cytochrome c → apoptosis",2],["chemiosmosis (Mitchell)",2],["Q cycle / ubiquinone / coenzyme Q10",2],["TFAM; permeability transition pore",2],["beta-oxidation of fatty acids",1]],"normal":[["cristae (folds of the inner membrane)",7],["Krebs / citric acid cycle in the matrix",5],["electron transport chain",5],["makes ATP (cellular respiration)",4],["“powerhouse of the cell”",1]]},{"answer":"distillation","freq":35,"tossups":14,"power":[["Fenske equation (minimum theoretical plates)",6],["McCabe–Thiele diagram",5],["Perkin triangle (vacuum, air-sensitive)",4],["“light key” and “heavy key” components",3],["azeotropes / Raoult’s law",3],["entrainers, molecular sieves break azeotropes",3],["rectifying and stripping sections",3],["Kugelrohr / short-path",2],["Raschig rings (packing)",2],["steam distillation of essential oils",1],["Vigreaux column",1],["pressure-swing distillation",1],["destructive distillation of coal",1]],"normal":[["96% ethanol / 4% water azeotrope",11],["fractional: refines crude oil",9],["alcoholic beverages",3],["condenser",3],["separates by boiling point",1],["reflux",1]]},{"answer":"glaciers","freq":35,"tossups":14,"power":[["cirques, arêtes, horns",4],["basal sliding",4],["Malaspina, Lambert, Okjokull, Matterhorn",4],["ogives (alternating dark/light bands)",2],["isostatic rebound / depression",2],["rock flour (turquoise water)",2],["seracs",2],["chatter marks; striations",2],["plucking",2],["Glen–Nye flow law (rheology)",1],["mass balance; equilibrium line",1],["jökulhlaups",1],["sandurs / outwash plains, kettles",1],["drumlins, eskers",1]],"normal":[["moraines",10],["cirques, tarns",6],["U-shaped valleys, fjords",4],["calving makes icebergs",3],["accumulation vs. ablation zones",2],["till",2],["Great Lakes",2]]},{"answer":"Mercury","freq":34,"tossups":14,"power":[["(element) Castner–Kellner / chlor-alkali cell",5],["(planet) Caloris Basin, “weird terrain”",4],["(element) Minamata disease; methylmercury biomagnification",4],["(planet) BepiColombo mission",3],["(planet) 3:2 spin–orbit resonance",3],["(element) calomel; saturated calomel electrode",3],["(planet) MESSENGER probe",2],["(planet) Mariner 10",2],["(element) cinnabar (HgS), vermilion",2],["(element) Nessler’s reagent",2],["(element) oxymercuration (acetate + alkene)",2],["(planet) Le Verrier, Vulcan, perihelion precession",1],["(element) amalgams",1],["(element) fulminate primers",1]],"normal":[["(element) thermometers and barometers (mmHg)",5],["(element) toxic in large fish",4],["(planet) smallest planet",1],["(planet) no moons",1],["(planet) closest to the Sun, fastest orbit",1],["(element) only metal liquid at room temp",1],["(element) dental amalgam",1]]},{"answer":"electronegativity","freq":33,"tossups":15,"power":[["Allred–Rochow: Z_eff / covalent radius²",8],["inductive effect, acid strength",6],["Mulliken: average of IE and EA",4],["Sanderson’s equalization / geometric mean",3],["EAS directing groups",2],["chemical hardness derivative",2],["polar vs. nonpolar bond cutoffs",2],["Miedema model",1],["Jensen’s triangle",1],["Pauling scale; H fixed at 2.20",1],["coined by Berzelius",1],["Slater’s rules",1]],"normal":[["Pauling scale (fluorine = 4.0)",12],["fluorine highest (4.0)",9],["increases up and to the right",4],["polar covalent bonds",4],["cesium lowest",1]]},{"answer":"mass","freq":33,"tossups":10,"power":[["mass spectrometry (nitrogen rule, MALDI/ESI, McLafferty, quadrupole, bromine peaks)",4],["moles = mass ÷ molar mass",3],["equivalence principle; Eötvös experiment (inertial = gravitational)",2],["Atwood machine",1],["rocket equation",1],["Higgs field / Goldstone bosons",1],["Yang–Mills mass gap (Millennium Prize)",1],["reduced mass μ",1],["atomic mass unit (amu)",1],["center of mass / centroid",1]],"normal":[["kilograms; F = ma",2],["momentum = mass × velocity",1],["weight vs. mass",1],["E = mc²",1]]},{"answer":"pi","freq":33,"tossups":12,"power":[["Basel problem: π²/6",4],["Euler’s identity: e^(iπ) = −1",4],["Archimedes, Liu Hui: polygons / method of exhaustion",4],["Buffon’s needle",3],["Gaussian integral / normal distribution / Γ(½) = √π",3],["Ramanujan series",2],["Machin formula, Leibniz series",2],["tau = 2π",2],["transcendental; squaring the circle",2],["Cauchy integral formula (2πi)",2],["Reuleaux polygon / Barbier’s theorem",1],["Heisenberg uncertainty (ħ/4π)",1],["(chemistry) π bonds: Hückel’s rule, backbonding, π-stacking, oxymercuration",1]],"normal":[["180° = π radians",5],["circumference ÷ diameter",4],["irrational number",3],["area = πr²",2],["3.14159…",1]]},{"answer":"benzene","freq":32,"tossups":15,"power":[["derivatives: aniline, phenol, toluene, xylene",6],["cumene process → phenol + acetone",5],["BTX; catalytic reforming",4],["Friedel–Crafts reactions",3],["Birch reduction (liquid ammonia)",2],["fused rings → naphthalene",2],["π–π stacking (large quadrupole)",2],["ortho / meta / para",2],["carcinogen; replaced by tetraethyl lead as anti-knock",2],["nitro derivatives are explosives (TNT)",2],["Clar’s rule",1],["wrong structures: Ladenburg, Dewar",1],["Kathleen Lonsdale: flat ring by crystallography",1],["Kolbe–Schmitt (salicylic acid)",1],["single NMR peak at 7.3 ppm",1],["Hinsberg test",1],["Kekulé’s snake dream",1]],"normal":[["aromatic six-carbon ring, C₆H₆",11],["hydroxylation → phenol; methylation → toluene",6],["delocalized electrons / resonance",5],["hydrogenation gives cyclohexane",4]]},{"answer":"carbon","freq":32,"tossups":11,"power":[["(CO) metal carbonyl ligand: Mond, Cativa, Dewar–Chatt–Duncanson, spectrochemical series",3],["(CO) water-gas shift, Fischer–Tropsch, syngas",3],["(CO₂) Keeling Curve, ocean acidification, carbonic acid",2],["(CO₂) supercritical caffeine extraction; RuBisCo; limestone/quicklime",2],["(C–N bond) Gabriel synthesis, Buchwald–Hartwig, Schiff base, cyanide, Prussian blue",2],["(element) four valence electrons; nanotubes, fullerenes; darkest material",1],["(astro) white-dwarf cores, CNO cycle, molecular clouds",1]],"normal":[["CO poisons by binding hemoglobin",4],["carbon-14 dating",2],["diamond and graphite allotropes",1],["backbone of organic chemistry",1]]},{"answer":"Titration","freq":32,"tossups":11,"power":[["complexometric: EDTA, Eriochrome Black T, murexide",5],["Karl Fischer (trace water; SO₂ + iodine)",3],["sigmoid curve; inflection points; equivalence",3],["Winkler (dissolved oxygen)",2],["permanganate redox",2],["rinse the buret with the reagent",2],["zeta potential, colloids",2],["Kjeldahl (nitrogen)",1],["KHP standardizes the base",1],["Henderson–Hasselbalch regions",1],["saponification value (KOH)",1],["back/reverse titration with excess silver nitrate",1],["half-equivalence point (equal conc.)",1]],"normal":[["indicators: phenolphthalein, methyl orange, bromothymol blue",9],["endpoint / equivalence point",8],["buret",3],["acid–base, pH",3]]},{"answer":"acceleration","freq":31,"tossups":12,"power":[["centripetal: v²/r = ω²r",6],["bremsstrahlung from charged particles",3],["Fermi acceleration; magnetic mirrors",3],["Navier–Stokes: material/convective term",3],["Newton’s second law: a = F/m",3],["jerk = da/dt",2],["Torricelli’s equation",2],["simple harmonic motion: a = −ω²x",2],["Larmor formula (power ∝ a²)",1],["equivalence principle",1],["Atwood machine",1],["gals (unit)",1],["fragility / mechanical shock",1]],"normal":[["measured in m/s²",5],["free fall ≈ 9.8 m/s²",5],["rate of change of velocity",4],["gravity",3],["force ÷ mass",3]]},{"answer":"Doppler effect","freq":31,"tossups":12,"power":[["thermal (Gaussian) line broadening",9],["Ives–Stilwell experiment; canal rays; transverse effect",7],["Dicke narrowing",5],["laser Doppler cooling, optical molasses, Sisyphus cooling",4],["relativistic factor √((1+β)/(1−β))",4],["Mössbauer effect; Kundig",3],["echocardiography, blood flow, current profilers",3],["stellar rotation, oldest galaxies, redshift",2],["Sachs–Wolfe effect",1],["speed guns / radar",1],["inverse Doppler effect (Veselago)",1],["saturated absorption spectroscopy",1]],"normal":[["redshift / blueshift",9],["ambulance siren changes pitch",2],["weather radar, speed guns",2],["frequency shifts for a moving source",1]]},{"answer":"diffusion","freq":30,"tossups":11,"power":[["Einstein relation: D = μkT",9],["Fick’s laws",2],["Stefan–Maxwell equations",2],["diffusion MRI / diffusion-ordered NMR",2],["limits catalytically perfect enzymes",2],["ambipolar; semiconductor drift vs. diffusion current",2],["RMS displacement √(6Dt)",2],["random walk",1],["Onsager’s equations",1],["Bohm diffusion in plasmas",1],["facilitated diffusion: carrier proteins",1],["osmotic pressure, van’t Hoff factor",1]],"normal":[["osmosis",7],["high → low concentration",4],["Graham’s law",4],["Brownian motion",2]]},{"answer":"polymers","freq":30,"tossups":13,"power":[["Carothers equation",5],["Flory–Huggins theory",5],["tacticity: isotactic / syndiotactic / atactic",5],["living polymerization; dispersity",5],["Ziegler–Natta catalysts",4],["step-growth vs. chain-growth",4],["AIBN, benzoyl peroxide, free radicals",3],["Kratky–Porod; persistence length",2],["thermoplastics; stiffness changes at glass transition",2],["conductive polymers (Heeger, MacDiarmid, Shirakawa, Nobel 2000)",1],["intrinsic viscosity (Mark–Houwink)",1],["theta solution",1],["dynamic light scattering",1],["urea–formaldehyde resin",1],["autoacceleration",1],["crosslinks / vulcanization",1]],"normal":[["plastics: Teflon, nylon",10],["rubber",4]]},{"answer":"magnetic field","freq":29,"tossups":13,"power":[["divergence zero: no monopoles (Gauss)",6],["curl of the vector potential",6],["SQUID / Josephson junctions",4],["solenoid: μ₀nI",3],["Earth: dynamo, reversals, Laschamp, South Atlantic Anomaly, SWARM, Tsyganenko",3],["Zeeman effect",2],["Lorentz force",2],["Van Allen belts; bow shock",2],["Stern–Gerlach experiment",1],["Alfvén: frozen into conducting fluid",1],["Faraday’s law",1],["cryptochrome (Cry4) in migratory birds",1],["cyclotron frequency",1],["London equations (superconductors)",1],["oersted (CGS unit)",1],["Maxwell’s displacement current",1]],"normal":[["measured in teslas / gauss",5],["made by moving charges and currents",5],["north and south poles",2],["compasses",1]]},{"answer":"iron","freq":28,"tossups":12,"power":[["banded iron formations; Great Oxygenation Event",4],["limonite, goethite, ochre",3],["siderophores / siderophiles",2],["Fe-56: highest binding energy per nucleon; fusion stops",2],["pyrite (FeS₂), “fool’s gold”",2],["Haber–Bosch catalyst",2],["iron catastrophe; Earth’s core",2],["hepcidin blocks export",1],["ferrocene, first metallocene",1],["Fischer–Tropsch catalyst",1],["Fe–S clusters in electron transport",1],["mafic minerals (Fe and Mg)",1],["thermite (with aluminum)",1],["Widmanstätten patterns in meteorites",1],["limpet teeth (goethite)",1],["iron fertilization of algal blooms",1]],"normal":[["magnetite / hematite ores",7],["rusts (oxidizes)",3],["steel (alloyed with carbon)",1],["heme in hemoglobin",1]]}];
+const ALL_BANDS = { "Science": [{ key: "1-4", label: "High school" }] };
+TRIGGER_NOTES["Science"]["All"] = { "1-4": Object.fromEntries(HS_SCIENCE.map(a =>
+  [a.answer, { power: a.power, normal: a.normal, tossups: a.tossups }])) };
+
 let triggerState = { category: null, subcategory: null, altSubcategory: null, diffBand: null };
 
 const triggerCategoryChips = document.getElementById('triggerCategoryChips');
@@ -1672,6 +1682,31 @@ function selectTriggerCategory(cat, chipEl){
     });
   }
 
+  setupBands();
+}
+
+const triggerKey = () => triggerState.subcategory || triggerState.altSubcategory || (ALL_BANDS[triggerState.category] ? 'All' : null);
+const bandsFor = (key) => key === 'All' ? ALL_BANDS[triggerState.category] : DIFF_BANDS;
+
+function setupBands(){
+  triggerDiffBandChips.innerHTML = '';
+  const key = triggerKey();
+  if(!key){
+    triggerState.diffBand = null;
+    triggerDiffBandField.style.display = 'none';
+    renderTriggers();
+    return;
+  }
+  const bands = bandsFor(key);
+  triggerDiffBandField.style.display = 'block';
+  triggerState.diffBand = bands[0].key;
+  bands.forEach((band, i) => {
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (i === 0 ? ' active' : '');
+    chip.textContent = band.label;
+    chip.onclick = () => selectTriggerDiffBand(band.key, chip);
+    triggerDiffBandChips.appendChild(chip);
+  });
   renderTriggers();
 }
 
@@ -1681,26 +1716,7 @@ function selectTriggerSubcategory(sub, alt, chipEl){
   [...triggerSubcategoryChips.children].forEach(c => c.classList && c.classList.remove('active'));
   chipEl.classList.add('active');
 
-  triggerDiffBandChips.innerHTML = '';
-  const key = sub || alt;
-  if(!key){
-    triggerState.diffBand = null;
-    triggerDiffBandField.style.display = 'none';
-    renderTriggers();
-    return;
-  }
-
-  triggerDiffBandField.style.display = 'block';
-  triggerState.diffBand = DIFF_BANDS[0].key;
-  DIFF_BANDS.forEach((band, i) => {
-    const chip = document.createElement('button');
-    chip.className = 'chip' + (i === 0 ? ' active' : '');
-    chip.textContent = band.label;
-    chip.onclick = () => selectTriggerDiffBand(band.key, chip);
-    triggerDiffBandChips.appendChild(chip);
-  });
-
-  renderTriggers();
+  setupBands();
 }
 
 function selectTriggerDiffBand(bandKey, chipEl){
@@ -1719,7 +1735,7 @@ function renderTriggers(){
     return;
   }
 
-  const key = triggerState.subcategory || triggerState.altSubcategory;
+  const key = triggerKey();
   const catData = TRIGGER_NOTES[triggerState.category] || {};
   const subData = key ? (catData[key] || {}) : {};
   const answers = (key && triggerState.diffBand) ? (subData[triggerState.diffBand] || {}) : {};
@@ -1727,9 +1743,9 @@ function renderTriggers(){
 
   if(answerKeys.length === 0){
     triggerFilter.style.display = 'none';
-    const bandLabel = triggerState.diffBand ? (DIFF_BANDS.find(b => b.key === triggerState.diffBand) || {}).label : null;
+    const bandLabel = triggerState.diffBand ? (bandsFor(key).find(b => b.key === triggerState.diffBand) || {}).label : null;
     const label = key
-      ? `${triggerState.category} → ${key}${bandLabel ? ' → ' + bandLabel : ''}`
+      ? `${triggerState.category} → ${key === 'All' ? 'All' : key}${bandLabel ? ' → ' + bandLabel : ''}`
       : `${triggerState.category} (pick a subcategory)`;
     const empty = document.createElement('div');
     empty.className = 'trigger-empty';
@@ -1751,16 +1767,20 @@ function renderTriggers(){
       const card = document.createElement('div');
       card.className = 'trigger-card';
 
-      const commonItems = (entry.common || []).map(t => `<li>${escapeHtml(t)}</li>`).join('');
-      const nicheItems = (entry.niche || []).map(t => `<li>${escapeHtml(t)}</li>`).join('');
+      const clues = (items) => items.map(([t, n]) => `<li>${escapeHtml(t)}<span class="tc-n">×${n}</span></li>`).join('');
+      const plain = (items) => items.map(t => `<li>${escapeHtml(t)}</li>`).join('');
+      const section = (cls, label, html) => html ? `<div class="tc-section"><div class="tc-section-label ${cls}">${label}</div><ul>${html}</ul></div>` : '';
+      const head = (extra) => `<div class="tc-head"><div class="tc-answer">${escapeHtml(ans)}</div>${extra}</div>`;
 
-      card.innerHTML = `
-        <div class="tc-head">
-          <div class="tc-answer">${escapeHtml(ans)}</div>
-        </div>
-        ${commonItems ? `<div class="tc-section"><div class="tc-section-label common">Common — early buzz</div><ul>${commonItems}</ul></div>` : ''}
-        ${nicheItems ? `<div class="tc-section"><div class="tc-section-label niche">Niche — power buzz</div><ul>${nicheItems}</ul></div>` : ''}
-      `;
+      if(entry.power || entry.normal){
+        card.innerHTML = head(`<div class="tc-freq">${entry.tossups} tossups</div>`)
+          + section('power', 'Power — before the (*)', clues(entry.power || []))
+          + section('normal', 'Normal — after the (*)', clues(entry.normal || []));
+      }else{
+        card.innerHTML = head('')
+          + section('common', 'Common — early buzz', plain(entry.common || []))
+          + section('niche', 'Niche — power buzz', plain(entry.niche || []));
+      }
       list.appendChild(card);
     });
 
